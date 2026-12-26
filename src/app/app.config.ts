@@ -10,7 +10,8 @@ import { preferencesFeature } from './state/preferences/preferences.feature';
 import { PreferencesEffects } from './state/preferences/preferences.effects';
 import { WatchlistEffects } from './state/watchlist/watchlist.effects';
 import { watchlistFeature } from './state/watchlist/watchlist.feature';
-
+import { alertsFeature } from './state/alerts/alerts.feature';
+import { AlertsEffects } from './state/alerts/alerts.effects';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -20,6 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideState(connectionFeature),
     provideState(preferencesFeature),
     provideState(watchlistFeature),
-    provideEffects(ConnectionEffects, PreferencesEffects, WatchlistEffects),
+    provideState(alertsFeature),
+    provideEffects(ConnectionEffects, PreferencesEffects, WatchlistEffects, AlertsEffects),
   ]
 };
