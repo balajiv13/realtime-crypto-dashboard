@@ -12,7 +12,8 @@ import { preferencesFeature } from './state/preferences/preferences.feature';
 import { PreferencesEffects } from './state/preferences/preferences.effects';
 import { WatchlistEffects } from './state/watchlist/watchlist.effects';
 import { watchlistFeature } from './state/watchlist/watchlist.feature';
-
+import { alertsFeature } from './state/alerts/alerts.feature';
+import { AlertsEffects } from './state/alerts/alerts.effects';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -22,13 +23,8 @@ export const appConfig: ApplicationConfig = {
     provideState(connectionFeature),
     provideState(preferencesFeature),
     provideState(watchlistFeature),
-    provideEffects(ConnectionEffects, PreferencesEffects, WatchlistEffects),
-    provideStoreDevtools({
-      name: 'Pulse Dashboard',
-      maxAge: 50,
-      logOnly: true,
-      actionsBlocklist: ['[Connection] Batch Received'],
-    }),
+    provideState(alertsFeature),
+    provideEffects(ConnectionEffects, PreferencesEffects, WatchlistEffects, AlertsEffects),
   ]
 };
 // function provideStoreDevtools(arg0: { name: string; maxAge: number; logOnly: boolean; actionsBlocklist: string[]; }): import("@angular/core").Provider | import("@angular/core").EnvironmentProviders {
