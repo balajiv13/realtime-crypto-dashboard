@@ -1,0 +1,83 @@
+// src/app/features/dashboard/components/ticker-card/ticker-card.component.scss
+@use 'mixins' as m;
+
+@mixin flash($name, $token) {
+  @keyframes #{$name} {
+    from {
+      background-color: color-mix(in srgb, var(#{$token}) 25%, var(--surface));
+    }
+  }
+}
+
+@include flash(flash-up-a, '--up');
+@include flash(flash-up-b, '--up');
+@include flash(flash-down-a, '--down');
+@include flash(flash-down-b, '--down');
+
+.card {
+  @include m.card;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.flash-up-0 {
+  animation: flash-up-a 0.6s ease-out;
+}
+.flash-up-1 {
+  animation: flash-up-b 0.6s ease-out;
+}
+.flash-down-0 {
+  animation: flash-down-a 0.6s ease-out;
+}
+.flash-down-1 {
+  animation: flash-down-b 0.6s ease-out;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.symbol {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.star {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-size: 1.25rem;
+  cursor: pointer;
+  @include m.focus-ring;
+}
+
+.price {
+  margin: 0;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.change {
+  margin: 0;
+  &[data-sign='up'] {
+    color: var(--up);
+  }
+  &[data-sign='down'] {
+    color: var(--down);
+  }
+}
+
+.volume {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none !important;
+  }
+}

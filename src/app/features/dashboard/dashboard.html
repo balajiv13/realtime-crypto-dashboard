@@ -1,11 +1,16 @@
 @if (store.error(); as error) {
-  <p role="alert">{{ error }}</p>
+  <p class="state" role="alert">{{ error }}</p>
 } @else if (store.loading()) {
-  <p>Waiting for live data...</p>
+  <p class="state" role="status">Waiting for live data...</p>
 } @else {
-  <ul>
+  <section class="grid" aria-label="Live prices">
     @for (t of store.entities(); track t.symbol) {
-      <li>{{ t.symbol }}: {{ t.price }}</li>
+      <app-ticker-card
+        [ticker]="t"
+        [watched]="watchedSymbols().has(t.symbol)"
+        [compact]="compact()"
+        (toggleWatch)="toggleWatch($event)"
+      />
     }
-  </ul>
+  </section>
 }

@@ -1,0 +1,26 @@
+<article class="card" [class]="flashClass()" [attr.data-direction]="direction()">
+  <header class="row">
+    <h3 class="symbol">{{ ticker().symbol }}</h3>
+    <button
+      type="button"
+      class="star"
+      [attr.aria-pressed]="watched()"
+      [attr.aria-label]="
+        (watched() ? 'Remove ' : 'Add ') +
+        ticker().symbol +
+        (watched() ? ' from' : ' to') +
+        ' watchlist'
+      "
+      (click)="toggleWatch.emit(ticker().symbol)"
+    >
+      {{ watched() ? '★' : '☆' }}
+    </button>
+  </header>
+  <p class="price">{{ price() }}</p>
+  <p class="change" [attr.data-sign]="ticker().isUp ? 'up' : 'down'">
+    <span aria-hidden="true">{{ ticker().isUp ? '▲' : '▼' }}</span>
+    {{ change() }}
+    <span class="sr-only">over 24 hours</span>
+  </p>
+  <p class="volume">Vol {{ volume() }}</p>
+</article>
