@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideTickerWorker } from './core/workers/ticker-worker.provider';
 import { provideState, provideStore } from '@ngrx/store';
-import { provideStoreDevtools } from '@ngrx/store-devtools';
+// import { provideStoreDevtools } from '@ngrx/store-devtools';
 
 import { provideEffects } from '@ngrx/effects';
 import { connectionFeature } from './state/connection/connection.feature';

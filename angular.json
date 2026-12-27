@@ -6,6 +6,11 @@
     "schematicCollections": ["angular-eslint"]
   },
   "newProjectRoot": "projects",
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss"
+    }
+  },
   "projects": {
     "realtime-crypto-dashboard": {
       "projectType": "application",
@@ -26,7 +31,8 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "stylePreprocessorOptions": { "includePaths": ["src/styles"] },
+            "styles": ["src/styles.css", "src/styles/theme.scss"]
           },
           "configurations": {
             "production": {

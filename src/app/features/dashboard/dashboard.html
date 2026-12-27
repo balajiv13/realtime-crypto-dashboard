@@ -1,0 +1,11 @@
+@if (store.error(); as error) {
+  <p role="alert">{{ error }}</p>
+} @else if (store.loading()) {
+  <p>Waiting for live data...</p>
+} @else {
+  <ul>
+    @for (t of store.entities(); track t.symbol) {
+      <li>{{ t.symbol }}: {{ t.price }}</li>
+    }
+  </ul>
+}
