@@ -1,0 +1,24 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.badge[data-status='open'] .dot {
+  background: var(--up);
+}
+.badge[data-status='closed'] .dot {
+  background: var(--down);
+}
+.badge[data-status='connecting'] .dot {
+  background: var(--accent);
+}

@@ -1,0 +1,14 @@
+<header class="header">
+    <h1 class="brand">Pulse</h1>
+    <nav class="nav" aria-label="Primary">
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/watchlist" routerLinkActive="active">Watchlist</a>
+        <a routerLink="/alerts" routerLinkActive="active">Alerts</a>
+    </nav>
+    <div class="actions">
+        <app-connection-badge />
+        <button type="button" class="theme-toggle" (click)="toggleTheme()">
+            Switch to {{ nextTheme() }}
+        </button>
+    </div>
+</header>
