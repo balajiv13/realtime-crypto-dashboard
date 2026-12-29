@@ -9,7 +9,7 @@ const tick = (price: number, over: Partial<TickerData> = {}): TickerData => ({
   symbol: 'BTCUSDT', price, changePercent: 2.5, volume: 1234567, timestamp: 0, isUp: true, ...over,
 });
 
-describe('TickerCardComponent', () => {
+describe('TickerCard', () => {
   let fixture: ComponentFixture<TickerCard>;
   const el = () => fixture.nativeElement as HTMLElement;
   const card = () => el().querySelector('.card') as HTMLElement;
@@ -89,6 +89,20 @@ describe('TickerCardComponent', () => {
     expect(star.getAttribute('aria-pressed')).toBe('true');
 
     star.click();
+    expect(emitted).toHaveBeenCalledWith('BTCUSDT');
+  });
+  it('marks the selected card and emits the symbol when Chart is clicked', () => {
+    const emitted = jest.fn();
+    fixture.componentInstance.viewChart.subscribe(emitted);
+    const view = el().querySelector('.view') as HTMLButtonElement;
+    expect(view.getAttribute('aria-pressed')).toBe('false');
+
+    fixture.componentRef.setInput('selected', true);
+    fixture.detectChanges();
+    expect(view.getAttribute('aria-pressed')).toBe('true');
+    expect(card().getAttribute('data-selected')).toBe('true');
+
+    view.click();
     expect(emitted).toHaveBeenCalledWith('BTCUSDT');
   });
 });

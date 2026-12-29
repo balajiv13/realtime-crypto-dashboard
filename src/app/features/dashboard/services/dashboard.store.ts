@@ -5,6 +5,7 @@ import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { EMPTY, catchError, pipe, switchMap, tap } from 'rxjs';
 import { TickerData } from '../../../core/models/market-data.model';
 import { MarketDataService } from '../../../core/services/market-data';
+import { PriceHistory, appendHistory } from '../utils/price-history';
 
 const tickerConfig = entityConfig({
   entity: type<TickerData>(),
@@ -16,6 +17,7 @@ interface DashboardState {
   error: string | null;
   selectedSymbol: string | null;
   refreshMs: number;
+  history: PriceHistory;
 }
 
 const initialState: DashboardState = {
@@ -23,23 +25,37 @@ const initialState: DashboardState = {
   error: null,
   selectedSymbol: null,
   refreshMs: 1000,
+  history: {},
 };
 
 export const DashboardStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withEntities(tickerConfig),
-  withComputed(({ entities, entityMap, selectedSymbol }) => ({
-    count: computed(() => entities().length),
-    topGainer: computed(() =>
-      entities().reduce<TickerData | null>((best, t) => (!best || t.changePercent > best.changePercent ? t : best), null)),
-    topLoser: computed(() =>
-      entities().reduce<TickerData | null>((worst, t) => (!worst || t.changePercent < worst.changePercent ? t : worst), null)),
-    selected: computed(() => {
-      const symbol = selectedSymbol();
-      return symbol ? entityMap()[symbol] ?? null : null;
-    }),
-  })),
+  withComputed(({ entities, entityMap, selectedSymbol, history }) => {
+    const activeSymbol = computed(
+      () => selectedSymbol() ?? entities().map((t) => t.symbol).sort()[0] ?? null,
+    );
+
+    return {
+      count: computed(() => entities().length),
+      topGainer: computed(() =>
+        entities().reduce<TickerData | null>(
+          (best, t) => (!best || t.changePercent > best.changePercent ? t : best), null)),
+      topLoser: computed(() =>
+        entities().reduce<TickerData | null>(
+          (worst, t) => (!worst || t.changePercent < worst.changePercent ? t : worst), null)),
+      selected: computed(() => {
+        const symbol = selectedSymbol();
+        return symbol ? entityMap()[symbol] ?? null : null;
+      }),
+      activeSymbol,
+      chartHistory: computed(() => {
+        const symbol = activeSymbol();
+        return symbol ? history()[symbol] ?? [] : [];
+      }),
+    };
+  }),
   withMethods((store, marketData = inject(MarketDataService)) => {
     const listen = rxMethod<void>(
       pipe(
@@ -47,7 +63,12 @@ export const DashboardStore = signalStore(
         switchMap(() =>
           marketData.getOptimizedMarketStream().pipe(
             tap((batch) =>
-              patchState(store, upsertEntities(batch, tickerConfig), { loading: false, error: null })),
+              patchState(store, upsertEntities(batch, tickerConfig), (state) => ({
+                history: appendHistory(state.history, batch),
+                loading: false,
+                error: null,
+              })),
+            ),
             catchError(() => {
               patchState(store, { loading: false, error: 'Failed to maintain real-time connection stream' });
               return EMPTY;
@@ -59,8 +80,8 @@ export const DashboardStore = signalStore(
 
     return {
       initStream(): void {
-        listen();               // subscribe first
-        marketData.start();     // then start the feed
+        listen();
+        marketData.start();
       },
       selectSymbol(symbol: string | null): void {
         patchState(store, { selectedSymbol: symbol });
@@ -77,40 +98,3 @@ export const DashboardStore = signalStore(
     },
   }),
 );
-
-
-// export function upsertTickers(current: TickerData[], incoming: TickerData[]): TickerData[] {
-//   const map = new Map(current.map(t => [t.symbol, t] as const));
-//   for (const t of incoming) map.set(t.symbol, t);
-//   return [...map.values()];
-// }
-
-// export const DashboardStore = signalStore(
-//   { providedIn: 'root' },
-//   withState(initialState),
-//   withMethods((store, marketData = inject(MarketDataService), destroyRef = inject(DestroyRef)) => ({
-//     initStream(): void {
-//       patchState(store, { loading: true });
-//       marketData.getOptimizedMarketStream()
-//         .pipe(takeUntilDestroyed(destroyRef))
-//         .subscribe({
-//           next: (batch) =>
-//             patchState(store, (s) => ({
-//               tickers: upsertTickers(s.tickers, Array.isArray(batch) ? batch : [batch]),
-//               loading: false,
-//               error: null,
-//             })),
-//           error: () =>
-//             patchState(store, {
-//               loading: false,
-//               error: 'Failed to maintain real-time connection stream',
-//             }),
-//         });
-//     },
-//   })),
-//   withHooks({
-//     onInit(store) {
-//       store.initStream();
-//     },
-//   }),
-// );

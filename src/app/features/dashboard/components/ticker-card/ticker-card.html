@@ -1,4 +1,4 @@
-<article class="card" [class]="flashClass()" [attr.data-direction]="direction()">
+<!-- <article class="card" [class]="flashClass()" [attr.data-direction]="direction()">
   <header class="row">
     <h3 class="symbol">{{ ticker().symbol }}</h3>
     <button
@@ -23,4 +23,91 @@
     <span class="sr-only">over 24 hours</span>
   </p>
   <p class="volume">Vol {{ volume() }}</p>
+</article> -->
+<!-- 
+<article
+  class="card"
+  [class]="flashClass()"
+  [attr.data-direction]="direction()"
+  [attr.data-selected]="selected()"
+>
+  <header class="row">
+    <h3 class="symbol">{{ ticker().symbol }}</h3>
+    <div class="actions">
+      <button
+        type="button"
+        class="view"
+        [attr.aria-pressed]="selected()"
+        (click)="viewChart.emit(ticker().symbol)"
+      >
+        Chart
+      </button>
+      <button
+        type="button"
+        class="star"
+        [attr.aria-pressed]="watched()"
+        [attr.aria-label]="
+          (watched() ? 'Remove ' : 'Add ') +
+          ticker().symbol +
+          (watched() ? ' from' : ' to') +
+          ' watchlist'
+        "
+        (click)="toggleWatch.emit(ticker().symbol)"
+      >
+        {{ watched() ? '★' : '☆' }}
+      </button>
+    </div>
+  </header>
+</article> -->
+
+<article
+  class="card"
+  [class]="flashClass()"
+  [attr.data-direction]="direction()"
+  [attr.data-selected]="selected()"
+>
+  <header class="row">
+    <h3 class="symbol">{{ ticker().symbol }}</h3>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="view"
+        [attr.aria-pressed]="selected()"
+        (click)="viewChart.emit(ticker().symbol)"
+      >
+        Chart
+      </button>
+
+      <button
+        type="button"
+        class="star"
+        [attr.aria-pressed]="watched()"
+        [attr.aria-label]="
+          (watched() ? 'Remove ' : 'Add ') +
+          ticker().symbol +
+          (watched() ? ' from' : ' to') +
+          ' watchlist'
+        "
+        (click)="toggleWatch.emit(ticker().symbol)"
+      >
+        {{ watched() ? '★' : '☆' }}
+      </button>
+    </div>
+  </header>
+
+  <section class="market-data">
+    <div class="price">
+      {{ price() }}
+    </div>
+
+    <div class="change" [attr.data-sign]="ticker().changePercent >= 0 ? 'up' : 'down'">
+      {{ ticker().changePercent >= 0 ? '▲' : '▼' }}
+      {{ change() }}
+    </div>
+
+    <div class="volume">
+      {{ volume() }}
+    </div>
+  </section>
 </article>

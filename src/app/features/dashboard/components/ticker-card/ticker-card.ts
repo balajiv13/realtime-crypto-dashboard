@@ -14,6 +14,8 @@ export class TickerCard {
   readonly ticker = input.required<TickerData>();
   readonly watched = input(false);
   readonly compact = input(false);
+  readonly selected = input(false);
+  readonly viewChart = output<string>();
   readonly toggleWatch = output<string>();
 
   /** linkedSignal gives access to the previous value, so we can compare prices tick to tick. */
