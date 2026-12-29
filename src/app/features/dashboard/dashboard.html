@@ -3,13 +3,24 @@
 } @else if (store.loading()) {
   <p class="state" role="status">Waiting for live data...</p>
 } @else {
+  @if (store.activeSymbol(); as symbol) {
+    @defer (on viewport) {
+      <app-price-chart [symbol]="symbol" [data]="store.chartHistory()" />
+    } @placeholder {
+      <div class="chart-placeholder" aria-hidden="true"></div>
+    } @loading {
+      <p class="state" role="status">Loading chart...</p>
+    }
+  }
   <section class="grid" aria-label="Live prices">
     @for (t of store.entities(); track t.symbol) {
       <app-ticker-card
         [ticker]="t"
         [watched]="watchedSymbols().has(t.symbol)"
+        [selected]="t.symbol === store.activeSymbol()"
         [compact]="compact()"
         (toggleWatch)="toggleWatch($event)"
+        (viewChart)="store.selectSymbol($event)"
       />
     }
   </section>

@@ -1,0 +1,25 @@
+<section class="price-chart">
+  <header class="toolbar">
+    <h2 class="title">{{ symbol() }}</h2>
+    <div class="windows" role="group" aria-label="Time window">
+      @for (w of windows; track w.label) {
+        <button
+          type="button"
+          [attr.aria-pressed]="windowMs() === w.ms"
+          (click)="windowMs.set(w.ms)"
+        >
+          {{ w.label }}
+        </button>
+      }
+    </div>
+  </header>
+  <div #host class="host">
+    <svg #svg role="img" [attr.aria-label]="summary()"></svg>
+    @if (hover(); as h) {
+      <div class="tooltip" [style.left.px]="h.left" [style.top.px]="h.top">
+        <strong>{{ fmtPrice(h.point.p) }}</strong>
+        <span>{{ fmtTime(h.point.t) }}</span>
+      </div>
+    }
+  </div>
+</section>
